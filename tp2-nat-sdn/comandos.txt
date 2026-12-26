@@ -1,0 +1,9 @@
+python3 pox/pox.py log.level --DEBUG protorouter
+sudo python3 topo.py
+h1 xterm -fa Monospace -fs 14 &
+h1 wireshark >/dev/null 2>&1 &
+iperf -s
+iperf -c 200.0.0.1
+sudo ovs-ofctl dump-flows s1
+iperf -su
+iperf -uc 200.0.0.1
